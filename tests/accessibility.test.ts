@@ -8,7 +8,7 @@ test.describe('Mine klager', () => {
     const axeBuilder = new AxeBuilder({ page });
 
     await page.goto(UI_DOMAIN);
-    await page.getByText('Her ser du dine saker som er hos Klageinstans.').waitFor();
+    await page.getByText('Her ser du sakene dine som er hos Klageinstans.').waitFor();
     expect((await axeBuilder.analyze()).violations).toEqual([]);
 
     await page.getByText('Klage som gjelder «Gjenlevendepensjon»').click();

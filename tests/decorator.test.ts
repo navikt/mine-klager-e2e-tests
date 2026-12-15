@@ -6,7 +6,7 @@ import { testUser } from '@/testdata/user';
 test.describe('Decorator header', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto(UI_DOMAIN);
-    await page.getByText('Her ser du dine saker som er hos Klageinstans.').waitFor();
+    await page.getByText('Her ser du sakene dine som er hos Klageinstans.').waitFor();
   });
 
   test('Header renders', async ({ page }) => {
@@ -39,7 +39,7 @@ test.describe('Decorator header', () => {
 test.describe('Decorator footer', () => {
   test('Footer renders', async ({ page }) => {
     await page.goto(UI_DOMAIN);
-    await page.getByText('Her ser du dine saker som er hos Klageinstans.').waitFor();
+    await page.getByText('Her ser du sakene dine som er hos Klageinstans.').waitFor();
 
     const footer = page.locator('div#decorator-footer footer');
     await expect(footer).toBeVisible();

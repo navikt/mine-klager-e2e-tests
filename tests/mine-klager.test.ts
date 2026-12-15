@@ -9,7 +9,7 @@ const EXPAND_EVENTS_REGEX = /Vis eldre hendelser/;
 test.describe('Case list', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto(UI_DOMAIN);
-    await page.getByText('Her ser du dine saker som er hos Klageinstans.').waitFor();
+    await page.getByText('Her ser du sakene dine som er hos Klageinstans.').waitFor();
   });
 
   test('Shows page heading with case count', async ({ page }) => {
@@ -17,9 +17,9 @@ test.describe('Case list', () => {
   });
 
   test('Shows disclaimer info box', async ({ page }) => {
-    await expect(page.getByText('Her ser du dine saker som er hos Klageinstans.')).toBeVisible();
+    await expect(page.getByText('Her ser du sakene dine som er hos Klageinstans.')).toBeVisible();
     await expect(
-      page.getByText('Klagen din skal først behandles av Nav vedtaksinstans', { exact: false }),
+      page.getByText('Klagen din behandles først av Nav-enheten som gjorde vedtaket du klager på.', { exact: false }),
     ).toBeVisible();
   });
 
@@ -48,7 +48,7 @@ test.describe('Case list', () => {
 test.describe('Case detail', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto(UI_DOMAIN);
-    await page.getByText('Her ser du dine saker som er hos Klageinstans.').waitFor();
+    await page.getByText('Her ser du sakene dine som er hos Klageinstans.').waitFor();
 
     await page.getByText(CASE_HEADING_REGEX).first().click();
     await page.getByText('Hendelser', { exact: true }).waitFor();
